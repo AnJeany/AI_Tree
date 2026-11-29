@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "path": "skills"
+    }
+  ],
+  "inherits": [
+    {
+      "path": "~/.gemini/config/skills.json"
+    }
+  ]
+}

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgriLog AI - UI Mockup 22 Màn Hình & Figma Prompts (S02)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 12mm 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #1F2937;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .cover {
+      border: 2px solid #2E7D32;
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: #F5F7F5;
+      margin-bottom: 16px;
+    }
+    .cover h1 {
+      margin: 0 0 6px 0;
+      color: #2E7D32;
+      font-size: 20px;
+    }
+    .cover p {
+      margin: 4px 0;
+      color: #374151;
+    }
+    .palette {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .flow-box {
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: #FAFAFA;
+    }
+    .flow-box h2 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #111827;
+    }
+    .flow-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .flow-box li {
+      margin-bottom: 4px;
+    }
+    .section-title {
+      background: #2E7D32;
+      color: #FFFFFF;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 14px 0 10px 0;
+      page-break-after: avoid;
+    }
+    .screen-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      page-break-inside: avoid;
+    }
+    /* Phone Mockup Frame */
+    .phone {
+      width: 220px;
+      min-width: 220px;
+      height: 430px;
+      border: 3px solid #1F2937;
+      border-radius: 24px;
+      background: #F5F7F5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .phone.splash {
+      background: #2E7D32;
+      color: #FFFFFF;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .phone.camera {
+      background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
+      color: #FFFFFF;
+      justify-content: space-between;
+    }
+    .statusbar {
+      height: 18px;
+      padding: 2px 12px;
+      font-size: 9px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      color: #111827;
+    }
+    .phone.splash .statusbar,
+    .phone.camera .statusbar {
+      background: rgba(0,0,0,0.25);
+      color: #FFFFFF;
+      width: 100%;
+    }
+    .app-header {
+      background: #FFFFFF;
+      padding: 7px 10px;
+      border-bottom: 1px solid #E5E7EB;
+      font-weight: 700;
+      font-size: 11px;
+      color: #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-header.green {
+      background: #2E7D32;
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+    .phone-body {
+      flex: 1;
+      padding: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 9.5px;
+    }
+    .banner-red {
+      background: #FEE2E2;
+      border: 1px solid #D32F2F;
+      color: #991B1B;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .banner-yellow {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .banner-green {
+      background: #DCFCE7;
+      border: 1px solid #2E7D32;
+      color: #166534;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .btn {
+      background: #2E7D32;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .btn.outline {
+      background: #FFFFFF;
+      color: #2E7D32;
+      border: 1px solid #2E7D32;
+    }
+    .btn.red-outline {
+      background: #FFFFFF;
+      color: #D32F2F;
+      border: 1px solid #D32F2F;
+    }
+    .btn.disabled {
+      background: #9CA3AF;
+      color: #F3F4F6;
+    }
+    .input-box {
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 9px;
+      color: #4B5563;
+    }
+    .label {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .badge.green { background: #DCFCE7; color: #166534; }
+    .badge.red { background: #FEE2E2; color: #991B1B; }
+    .badge.yellow { background: #FEF3C7; color: #92400E; }
+    .chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 8px;
+      padding: 3px 6px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+    }
+    .chip.active {
+      background: #2E7D32;
+      color: #FFFFFF;
+      border-color: #2E7D32;
+      font-weight: 700;
+    }
+    .bottom-nav {
+      height: 36px;
+      background: #FFFFFF;
+      border-top: 1px solid #E5E7EB;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 7.5px;
+      color: #6B7280;
+      padding: 0 4px;
+    }
+    .bottom-nav .nav-active {
+      color: #2E7D32;
+      font-weight: 700;
+    }
+    .fab {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2E7D32;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .chat-user {
+      align-self: flex-end;
+      background: #2E7D32;
+      color: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 10px 10px 2px 10px;
+      font-size: 8.5px;
+      max-width: 85%;
+    }
+    .chat-ai {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      color: #1F2937;
+      padding: 6px 8px;
+      border-radius: 10px 10px 10px 2px;
+      font-size: 8.5px;
+      max-width: 92%;
+    }
+    .bar-bg {
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    /* Right side Info & Prompt */
+    .screen-info {
+      flex: 1;
+    }
+    .screen-info h3 {
+      margin: 0 0 4px 0;
+      font-size: 13.5px;
+      color: #111827;
+    }
+    .meta-line {
+      font-size: 11px;
+      color: #4B5563;
+      margin-bottom: 8px;
+    }
+    .prompt-box {
+      background: #F8FAFC;
+      border: 1px dashed #64748B;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 10.2px;
+      color: #0F172A;
+      line-height: 1.4;
+    }
+    .prompt-label {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #2E7D32;
+      margin-bottom: 4px;
+      display: block;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <h1>AgriLog AI — Tài Liệu Ảnh Mẫu (22 Màn Hình) &amp; Prompt Figma AI (S02)</h1>
+    <p><strong>Dự án:</strong> App Nhật ký Canh tác &amp; Trợ lý AI Kỹ sư Nông nghiệp (Đề tài #86 - Mã QL29-M)</p>
+    <p><strong>Quy chuẩn vẽ Figma:</strong> Frame <code>390 x 844 px</code> (iPhone 14/15) | Font <code>Inter</code> / <code>Roboto</code> | Phong cách Material 3 tối giản cho nông dân.</p>
+    <div class="palette">
+      <div class="swatch"><span class="dot" style="background:#2E7D32"></span>Xanh lá chính: <code>#2E7D32</code></div>
+      <div class="swatch"><span class="dot" style="background:#D32F2F"></span>Đỏ khóa PHI: <code>#D32F2F</code></div>
+      <div class="swatch"><span class="dot" style="background:#F59E0B"></span>Vàng cảnh báo: <code>#F59E0B</code></div>
+      <div class="swatch"><span class="dot" style="background:#F5F7F5;border:1px solid #ccc"></span>Nền xám nhạt: <code>#F5F7F5</code></div>
+      <div class="swatch"><span class="dot" style="background:#1F2937"></span>Chữ chính: <code>#1F2937</code></div>
+    </div>
+  </div>
+
+  <div class="flow-box">
+    <h2>Sơ đồ Luồng bấm (Prototype Flow) trên Figma</h2>
+    <ul>
+      <li><strong>Bottom Navigation Bar (Màn 5, 6, 14, 18, 20):</strong> <code>Trang chủ</code> &rarr; Màn 5 | <code>Mùa vụ</code> &rarr; Màn 14 | Nút <code>+</code> giữa &rarr; Màn 9 | <code>Hỏi AI</code> &rarr; Màn 18 | <code>Thông báo</code> &rarr; Màn 20.</li>
+      <li><strong>Luồng 1 (Tài khoản):</strong> Màn 1 (Delay 1.5s) &rarr; Màn 2 &harr; Màn 3 &rarr; Màn 5 &rarr; Avatar &rarr; Màn 4 &rarr; Đăng xuất &rarr; Màn 2.</li>
+      <li><strong>Luồng 2 (Thửa ruộng):</strong> Màn 5 &rarr; Màn 6 &rarr; <code>+ Thêm</code> &rarr; Màn 7 &rarr; Lưu &rarr; Màn 6 &rarr; Chọn thẻ &rarr; Màn 8.</li>
+      <li><strong>Luồng 3 (Ghi nhật ký 1-chạm):</strong> Nút <code>+</code> &rarr; Màn 9 (Chụp) &rarr; Màn 10 &rarr; Tiếp tục &rarr; Màn 11 &rarr; (Khai báo ngoài) &rarr; Màn 12 &rarr; Lưu &rarr; Màn 17.</li>
+      <li><strong>Luồng 4 (Mùa vụ, PHI &amp; Hoãn lịch):</strong> Màn 8/14 &rarr; Màn 13 &rarr; Màn 14 &harr; Màn 16 (Hoãn lịch); sau khi phun thuốc BVTV &rarr; Màn 15 (Khóa PHI).</li>
+      <li><strong>Luồng 5 (AI, Cảnh báo &amp; Báo cáo):</strong> Màn 18 &harr; Màn 19 | Màn 20 &rarr; Màn 21 | Màn 14/15 &rarr; Màn 22.</li>
+    </ul>
+  </div>
+
+  <!-- CỤM 1 -->
+  <div class="section-title">CỤM 1: KHỞI ĐỘNG &amp; TÀI KHOẢN (MÀN 1 – MÀN 4)</div>
+
+  <!-- Màn 1 -->
+  <div class="screen-row">
+    <div class="phone splash">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;">
+        <div style="width:58px;height:58px;border-radius:16px;background:#FFFFFF;color:#2E7D32;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:10px;">🌱</div>
+        <div style="font-size:18px;font-weight:800;letter-spacing:0.5px;">AgriLog AI</div>
+        <div style="font-size:9.5px;opacity:0.9;margin-top:4px;">Nhật ký canh tác thông minh<br/>&amp; Trợ lý VietGAP</div>
+      </div>
+      <div style="font-size:8.5px;opacity:0.8;padding-bottom:14px;">Phiên bản MVP 1.0</div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 1: Splash Screen (Màn hình chờ)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Tự động chuyển sang Màn 2 sau 1.5s (After Delay).</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile splash screen (390x844px) for a Vietnamese smart farming app called 'AgriLog AI'. Solid primary green background (#2E7D32). Centered white rounded square logo icon with a green leaf, bold white title 'AgriLog AI', and subtitle 'Nhật ký canh tác thông minh &amp; Trợ lý VietGAP'. Clean minimal style.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 2 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="phone-body" style="justify-content:center;gap:10px;padding:14px;">
+        <div style="text-align:center;">
+          <div style="font-size:24px;">🌿</div>
+          <div style="font-size:14px;font-weight:800;color:#2E7D32;">AgriLog AI</div>
+          <div style="font-size:10px;color:#4B5563;">Chào mừng bà con quay lại</div>
+        </div>
+        <div>
+          <div class="label">Số điện thoại</div>
+          <div class="input-box">0912 345 678</div>
+        </div>
+        <div>
+          <div class="label">Mật khẩu</div>
+          <div class="input-box">••••••••</div>
+        </div>
+        <div style="text-align:right;font-size:8.5px;color:#2E7D32;">Quên mật khẩu?</div>
+        <div class="btn">Đăng nhập</div>
+        <div style="text-align:center;font-size:9px;color:#4B5563;">Chưa có tài khoản? <strong style="color:#2E7D32;">Đăng ký ngay</strong></div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 2: Đăng nhập</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Nút "Đăng nhập" &rarr; Màn 5 | Link "Đăng ký ngay" &rarr; Màn 3.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile login screen (390x844px) for AgriLog AI. Clean white background, top green leaf logo with title 'Chào mừng bà con quay lại'. Two input fields labeled 'Số điện thoại' and 'Mật khẩu', a right-aligned 'Quên mật khẩu?' link, a full-width primary green button (#2E7D32) labeled 'Đăng nhập', and bottom text 'Chưa có tài khoản? Đăng ký ngay'. Material 3 style, Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 3 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Đăng ký tài khoản</span><span></span></div>
+      <div class="phone-body" style="gap:7px;">
+        <div><div class="label">Họ và tên</div><div class="input-box">Nguyễn Văn A</div></div>
+        <div><div class="label">Số điện thoại</div><div class="input-box">0912 345 678</div></div>
+        <div><div class="label">Thuộc Hợp tác xã</div><div class="input-box">HTX Nông nghiệp Củ Chi &#9662;</div></div>
+        <div><div class="label">Mật khẩu</div><div class="input-box">••••••••</div></div>
+        <div class="btn" style="margin-top:6px;">Đăng ký tài khoản</div>
+        <div style="text-align:center;font-size:8.5px;color:#6B7280;">Đã có tài khoản? <strong style="color:#2E7D32;">Đăng nhập</strong></div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 3: Đăng ký tài khoản nông dân</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Nút Back / "Đăng nhập" &rarr; Màn 2 | "Đăng ký tài khoản" &rarr; Màn 5.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile registration screen (390x844px) for AgriLog AI. Top bar with back arrow and title 'Đăng ký tài khoản'. Form inputs for 'Họ và tên', 'Số điện thoại', dropdown 'Thuộc Hợp tác xã' ('HTX Nông nghiệp Củ Chi'), and 'Mật khẩu'. Full-width primary green button (#2E7D32) 'Đăng ký tài khoản'. Clean white/light gray background, Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 4 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Hồ sơ &amp; Cài đặt</span><span></span></div>
+      <div class="phone-body">
+        <div class="card" style="display:flex;align-items:center;gap:8px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:#DCFCE7;color:#2E7D32;display:flex;align-items:center;justify-content:center;font-weight:800;">NA</div>
+          <div>
+            <div style="font-weight:700;font-size:11px;">Nguyễn Văn A</div>
+            <div style="font-size:8.5px;color:#4B5563;">0912 345 678</div>
+            <span class="badge green">Xã viên HTX Củ Chi</span>
+          </div>
+        </div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>🔔 Nhắc lịch lúc 06:30 sáng</span>
+          <span class="badge green">BẬT</span>
+        </div>
+        <div class="card">🌾 Quản lý thửa ruộng (3 thửa) &rsaquo;</div>
+        <div class="card">📖 Hướng dẫn sử dụng nhanh &rsaquo;</div>
+        <div style="flex:1;"></div>
+        <div class="btn red-outline">Đăng xuất</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 4: Hồ sơ &amp; Cài đặt</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Quản lý thửa ruộng" &rarr; Màn 6 | "Đăng xuất" &rarr; Màn 2.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile profile and settings screen (390x844px) for AgriLog AI. Top card showing user avatar, name 'Nguyễn Văn A', phone '0912 345 678', and green badge 'Xã viên HTX Củ Chi'. List items below: toggle switch 'Nhắc lịch lúc 06:30 sáng' (ON), 'Quản lý thửa ruộng (3 thửa)', 'Hướng dẫn sử dụng nhanh'. Bottom red outlined button 'Đăng xuất' (#D32F2F). Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- CỤM 2 -->
+  <div class="section-title">CỤM 2: TRANG CHỦ &amp; QUẢN LÝ THỬA RUỘNG (MÀN 5 – MÀN 8)</div>
+
+  <!-- Màn 5 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header green">
+        <div>
+          <div style="font-size:11px;">Chào bác A! 👋</div>
+          <div style="font-size:8px;font-weight:400;opacity:0.9;">28/11/2026 • Củ Chi</div>
+        </div>
+        <div style="width:24px;height:24px;border-radius:50%;background:#FFFFFF;color:#2E7D32;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">NA</div>
+      </div>
+      <div class="phone-body">
+        <div class="banner-red">⚠️ Cách ly PHI: Vườn Bưởi còn 5 ngày</div>
+        <div class="btn" style="padding:10px;font-size:10.5px;">📷 Ghi nhật ký 1-chạm<br/><span style="font-size:8px;font-weight:400;">Chụp ảnh thực địa dưới 60 giây</span></div>
+        <div class="label" style="margin-top:2px;">Việc cần làm hôm nay</div>
+        <div class="card">
+          <div style="font-weight:700;">06:30 • Bón thúc NPK 16-16-8</div>
+          <div style="color:#6B7280;font-size:8.5px;margin:2px 0;">Vườn Sầu Riêng Ri6</div>
+          <div class="chips"><span class="chip active">Hoàn thành</span><span class="chip">Hoãn lịch</span></div>
+        </div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>🌾 <strong>3 Thửa ruộng đang canh tác</strong></span>
+          <span style="color:#2E7D32;font-weight:700;">Xem &rsaquo;</span>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <span class="nav-active">🏠 Trang chủ</span>
+        <span>📅 Mùa vụ</span>
+        <span class="fab">+</span>
+        <span>🤖 Hỏi AI</span>
+        <span>🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 5: Trang chủ (Home Dashboard)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Avatar &rarr; Màn 4 | Nút "Ghi nhật ký 1-chạm" &rarr; Màn 9 | "Xem" thửa ruộng &rarr; Màn 6 | "Hoãn lịch" &rarr; Màn 16.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile home dashboard (390x844px) for AgriLog AI. Green header (#2E7D32) with greeting 'Chào bác A!' and avatar icon. Below: red alert banner 'Cách ly PHI: Vườn Bưởi còn 5 ngày', large green CTA card 'Ghi nhật ký 1-chạm - Chụp ảnh thực địa dưới 60 giây', section 'Việc cần làm hôm nay' with task card 'Bón thúc NPK 16-16-8' and buttons 'Hoàn thành'/'Hoãn lịch', and a summary card '3 Thửa ruộng đang canh tác'. Bottom nav bar with 4 tabs and center '+' FAB. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 6 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>Thửa ruộng của tôi</span><span style="color:#2E7D32;">+ Thêm</span></div>
+      <div class="phone-body">
+        <div class="card">
+          <div style="font-weight:700;font-size:10.5px;">Vườn Bưởi Da Xanh – Lô A</div>
+          <div style="color:#6B7280;font-size:8.5px;margin:2px 0;">2.000 m² • Đất thịt</div>
+          <span class="badge red">Đang cách ly PHI (5 ngày)</span>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;font-size:10.5px;">Vườn Sầu Riêng Ri6 – Lô B</div>
+          <div style="color:#6B7280;font-size:8.5px;margin:2px 0;">3.500 m² • Đất đỏ</div>
+          <span class="badge green">Bình thường</span>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;font-size:10.5px;">Luống Rau ăn lá (Cải xanh)</div>
+          <div style="color:#6B7280;font-size:8.5px;margin:2px 0;">500 m² • Nhà lưới</div>
+          <span class="badge yellow">Cảnh báo sâu bệnh</span>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <span>🏠 Trang chủ</span>
+        <span class="nav-active">📅 Mùa vụ</span>
+        <span class="fab">+</span>
+        <span>🤖 Hỏi AI</span>
+        <span>🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 6: Danh sách Thửa ruộng</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "+ Thêm" &rarr; Màn 7 | Bấm vào thẻ Lô A &rarr; Màn 8.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile farm list screen (390x844px) for AgriLog AI. Header 'Thửa ruộng của tôi' with '+ Thêm' button on top right. Vertical list of 3 farm cards: 1) 'Vườn Bưởi Da Xanh - Lô A', '2.000 m² • Đất thịt', red badge 'Đang cách ly PHI (5 ngày)'; 2) 'Vườn Sầu Riêng Ri6 - Lô B', green badge 'Bình thường'; 3) 'Luống Rau ăn lá', yellow badge 'Cảnh báo sâu bệnh'. Include 4-tab bottom nav with '+' FAB. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 7 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Thêm thửa ruộng mới</span><span></span></div>
+      <div class="phone-body">
+        <div><div class="label">Tên thửa ruộng</div><div class="input-box">Vườn Bưởi Lô C</div></div>
+        <div><div class="label">Diện tích (m²)</div><div class="input-box">1500</div></div>
+        <div><div class="label">Loại đất</div><div class="input-box">Đất thịt pha cát &#9662;</div></div>
+        <div class="card" style="background:#F0FDF4;border-color:#86EFAC;">
+          <div style="font-weight:700;color:#166534;">📍 Tọa độ GPS đã gắn</div>
+          <div style="font-size:8.5px;color:#374151;margin:2px 0;">10.9735° N, 106.4932° E</div>
+          <div class="btn outline" style="padding:4px;font-size:8.5px;margin-top:4px;">Cập nhật vị trí GPS hiện tại</div>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="btn">Lưu thửa ruộng</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 7: Thêm / Sửa Thửa ruộng</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Lưu thửa ruộng" &rarr; Màn 6.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile add-farm form screen (390x844px). Header 'Thêm thửa ruộng mới' with back button. Inputs for 'Tên thửa ruộng', 'Diện tích (m²)', dropdown 'Loại đất'. Highlighted green GPS box showing coordinates '10.9735° N, 106.4932° E' and outlined button 'Cập nhật vị trí GPS hiện tại'. Bottom primary green button 'Lưu thửa ruộng'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 8 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Vườn Bưởi Lô A</span><span>Sửa</span></div>
+      <div class="phone-body">
+        <div style="height:85px;border-radius:8px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);border:1px solid #95d5b2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;color:#1b4332;">
+          <div style="font-size:18px;">📍</div>
+          <strong>2.000 m² • Đất thịt</strong>
+          <span style="font-size:8px;">10.9735, 106.4932</span>
+        </div>
+        <div class="label">Mùa vụ đang chạy</div>
+        <div class="card">
+          <div style="font-weight:700;">Vụ Bưởi Đông Xuân 2026</div>
+          <div style="font-size:8.5px;color:#6B7280;margin:2px 0;">Ngày 45 / 120 • Dự kiến thu: 10/02/2027</div>
+          <div class="btn" style="margin-top:5px;padding:4px;">Xem chi tiết mùa vụ</div>
+        </div>
+        <div class="btn outline">+ Tạo mùa vụ mới cho thửa này</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 8: Chi tiết Thửa ruộng</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Xem chi tiết mùa vụ" &rarr; Màn 14 | "+ Tạo mùa vụ mới" &rarr; Màn 13.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile farm detail screen (390x844px). Header 'Vườn Bưởi Lô A'. Top static map preview box with red location pin, '2.000 m² • Đất thịt'. Section 'Mùa vụ đang chạy' with a card 'Vụ Bưởi Đông Xuân 2026 (Ngày 45/120)' and green button 'Xem chi tiết mùa vụ'. Below, an outlined green button '+ Tạo mùa vụ mới cho thửa này'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- CỤM 3 -->
+  <div class="section-title">CỤM 3: GHI NHẬT KÝ 1-CHẠM KÈM ẢNH THỰC ĐỊA (MÀN 9 – MÀN 12)</div>
+
+  <!-- Màn 9 -->
+  <div class="screen-row">
+    <div class="phone camera">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div style="padding:8px 10px;background:rgba(0,0,0,0.45);font-size:8.5px;">
+        <div>📍 10.9735, 106.4932 (Chính xác)</div>
+        <div>🕒 28/11/2026 08:45</div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;opacity:0.75;font-size:11px;text-align:center;padding:12px;">
+        [ Khung ngắm Camera vườn cây thực địa ]
+      </div>
+      <div style="background:rgba(0,0,0,0.65);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:9px;">🖼️ Thư viện</span>
+        <div style="width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:3px solid #D1D5DB;"></div>
+        <span style="font-size:9px;">⚡ Flash</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 9: Chụp ảnh thực địa (Camera UI)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Nút tròn trắng (Chụp) &rarr; Màn 10 (hoặc thẳng Màn 11).</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile camera capture screen (390x844px) for field farming logs. Full-screen orchard photo viewfinder. Top dark translucent overlay displaying '10.9735, 106.4932 (Chính xác)' and timestamp '28/11/2026 08:45'. Bottom dark camera control bar with large white circular shutter button in center, gallery icon on left, flash icon on right. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 10 -->
+  <div class="screen-row">
+    <div class="phone camera">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,0.55);">
+        <div class="card" style="width:100%;color:#1F2937;padding:12px;">
+          <div style="font-size:16px;text-align:center;">⚠️</div>
+          <div style="font-weight:800;text-align:center;font-size:10.5px;margin:4px 0;color:#92400E;">Lưu ý chất lượng dữ liệu</div>
+          <div style="font-size:8.8px;color:#4B5563;text-align:center;margin-bottom:10px;">
+            Ảnh hơi thiếu sáng hoặc mất tín hiệu GPS. Hệ thống tạm gắn <strong>"Tọa độ ước tính"</strong> của Vườn Bưởi Lô A.
+          </div>
+          <div style="display:flex;gap:6px;">
+            <div class="btn outline" style="flex:1;">Chụp lại</div>
+            <div class="btn" style="flex:1;">Tiếp tục lưu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 10: Cảnh báo ảnh mờ / GPS ước tính</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Chụp lại" &rarr; Màn 9 | "Tiếp tục lưu" &rarr; Màn 11.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile modal alert overlay (390x844px) over a dimmed camera preview. Centered white dialog with amber warning icon, title 'Lưu ý chất lượng dữ liệu', message 'Ảnh hơi thiếu sáng hoặc mất tín hiệu GPS. Hệ thống tạm gắn Tọa độ ước tính'. Two side-by-side buttons: outlined 'Chụp lại' and solid green 'Tiếp tục lưu'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 11 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Ghi nhật ký nhanh</span><span></span></div>
+      <div class="phone-body">
+        <div class="card" style="display:flex;gap:8px;align-items:center;">
+          <div style="width:38px;height:38px;border-radius:6px;background:#2d6a4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;">🌿</div>
+          <div><div style="font-weight:700;">Ảnh thực địa vừa chụp</div><span class="badge green">Đã gắn GPS &amp; Giờ</span></div>
+        </div>
+        <div class="label">Loại hoạt động</div>
+        <div class="chips">
+          <span class="chip">Bón phân</span>
+          <span class="chip active">Phun thuốc</span>
+          <span class="chip">Làm cỏ</span>
+          <span class="chip">Thu hoạch</span>
+        </div>
+        <div>
+          <div class="label">Vật tư VietGAP</div>
+          <div class="input-box" style="display:flex;justify-content:space-between;"><span>Ridomil Gold 68WG</span><span class="badge red">PHI 7d</span></div>
+          <div style="font-size:8px;color:#2E7D32;margin-top:2px;">+ Tự khai báo vật tư ngoài danh mục</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <div style="flex:1;"><div class="label">Số lượng</div><div class="input-box">2 gói</div></div>
+          <div style="flex:1;"><div class="label">Chi phí (VNĐ)</div><div class="input-box">120.000</div></div>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="btn">Lưu nhật ký ngay</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 11: Form Ghi nhật ký nhanh</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "+ Tự khai báo vật tư..." &rarr; Màn 12 | "Lưu nhật ký ngay" &rarr; Màn 15 (nếu Phun thuốc) hoặc Màn 17.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile quick farming log form (390x844px). Header 'Ghi nhật ký nhanh'. Top photo thumbnail card with badge 'Đã gắn GPS &amp; Giờ'. Activity type chips: 'Bón phân', 'Phun thuốc' (active green), 'Làm cỏ', 'Thu hoạch'. Supply dropdown 'Ridomil Gold 68WG' with red badge 'PHI 7d' and link '+ Tự khai báo vật tư ngoài danh mục'. Side-by-side inputs for 'Số lượng' and 'Chi phí (VNĐ)'. Bottom green button 'Lưu nhật ký ngay'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 12 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Khai báo vật tư ngoài</span><span></span></div>
+      <div class="phone-body">
+        <div class="banner-yellow">Vật tư tự nhập sẽ gắn nhãn "Chờ cán bộ HTX duyệt".</div>
+        <div><div class="label">Tên thương mại</div><div class="input-box">Phân bón lá Siêu Đọt</div></div>
+        <div><div class="label">Loại vật tư</div><div class="input-box">Phân bón lá &#9662;</div></div>
+        <div><div class="label">Hoạt chất chính</div><div class="input-box">NPK + Vi lượng</div></div>
+        <div><div class="label">Số ngày cách ly dự kiến (PHI)</div><div class="input-box">0 ngày</div></div>
+        <div style="flex:1;"></div>
+        <div class="btn">Xác nhận &amp; Chọn vật tư này</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 12: Khai báo vật tư ngoài danh mục</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Xác nhận &amp; Chọn..." &rarr; Màn 11.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile custom supply declaration form (390x844px). Header 'Khai báo vật tư ngoài'. Top yellow notice banner 'Vật tư tự nhập sẽ gắn nhãn Chờ cán bộ HTX duyệt'. Form fields: 'Tên thương mại', 'Loại vật tư', 'Hoạt chất chính', 'Số ngày cách ly dự kiến (PHI)'. Bottom green button 'Xác nhận &amp; Chọn vật tư này'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- CỤM 4 -->
+  <div class="section-title">CỤM 4: MÙA VỤ, KHÓA PHI &amp; HOÃN LỊCH LINH HOẠT (MÀN 13 – MÀN 17)</div>
+
+  <!-- Màn 13 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Lập kế hoạch mùa vụ</span><span></span></div>
+      <div class="phone-body">
+        <div><div class="label">Chọn thửa ruộng</div><div class="input-box">Luống Rau ăn lá - 500m² &#9662;</div></div>
+        <div>
+          <div class="label">Chọn giống cây (Đông Nam Bộ)</div>
+          <div class="chips">
+            <span class="chip">Bưởi Da Xanh</span>
+            <span class="chip">Sầu Riêng Ri6</span>
+            <span class="chip active">Rau ăn lá (30d)</span>
+          </div>
+        </div>
+        <div><div class="label">Tên mùa vụ</div><div class="input-box">Vụ Rau Cải Xanh T11</div></div>
+        <div><div class="label">Ngày xuống giống</div><div class="input-box">28/11/2026 📅</div></div>
+        <div class="banner-green">Hệ thống tự động sinh 8 mốc chăm sóc chuẩn VietGAP.</div>
+        <div style="flex:1;"></div>
+        <div class="btn">Tạo mùa vụ &amp; Sinh lịch</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 13: Tạo Mùa vụ mới</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Tạo mùa vụ &amp; Sinh lịch" &rarr; Màn 14.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile create-season screen (390x844px). Header 'Lập kế hoạch mùa vụ'. Farm dropdown, 3 selectable crop chips ('Bưởi Da Xanh', 'Sầu Riêng Ri6', 'Rau ăn lá (30d)' active green), inputs for 'Tên mùa vụ' and 'Ngày xuống giống'. Green info box 'Hệ thống tự động sinh 8 mốc chăm sóc chuẩn VietGAP'. Bottom green CTA 'Tạo mùa vụ &amp; Sinh lịch'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 14 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>Vụ Rau Cải Xanh T11</span><span style="font-size:8.5px;color:#2E7D32;">Báo cáo</span></div>
+      <div class="phone-body">
+        <div style="font-size:8.5px;color:#4B5563;">Ngày 18/30 • Dự kiến thu: 10/12/2026</div>
+        <div class="chips"><span class="chip active">Lịch chăm sóc</span><span class="chip">Nhật ký</span><span class="chip">Báo cáo</span></div>
+        <div class="card">✅ <strong>28/11</strong> – Gieo hạt &amp; Bón lót <span class="badge green">Xong</span></div>
+        <div class="card">
+          <div>🔵 <strong>02/12</strong> – Bón thúc đợt 1</div>
+          <div class="chips" style="margin-top:4px;"><span class="chip active">Hoàn thành</span><span class="chip">Hoãn lịch</span></div>
+        </div>
+        <div class="card">⚪ <strong>06/12</strong> – Kiểm tra sâu ăn lá</div>
+        <div style="flex:1;"></div>
+        <div class="btn">Xác nhận Thu hoạch</div>
+      </div>
+      <div class="bottom-nav">
+        <span>🏠 Trang chủ</span><span class="nav-active">📅 Mùa vụ</span><span class="fab">+</span><span>🤖 Hỏi AI</span><span>🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 14: Chi tiết Mùa vụ (Trạng thái Bình thường)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Hoãn lịch" &rarr; Màn 16 | Tab "Nhật ký" &rarr; Màn 17 | Tab "Báo cáo" &rarr; Màn 22.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile crop season detail screen (390x844px). Header 'Vụ Rau Cải Xanh T11' with 'Ngày 18/30'. Segmented tabs: 'Lịch chăm sóc' (active), 'Nhật ký', 'Báo cáo'. Vertical task cards: completed task with green badge, upcoming task 'Bón thúc đợt 1' with 'Hoàn thành' and 'Hoãn lịch' buttons. Primary green button 'Xác nhận Thu hoạch' above bottom nav. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 15 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>Vụ Bưởi Đông Xuân</span><span style="font-size:8.5px;color:#2E7D32;">Báo cáo</span></div>
+      <div class="phone-body">
+        <div class="banner-red">🔒 KHÓA THU HOẠCH (PHI): Còn 5 ngày<br/><span style="font-weight:400;font-size:8px;">Đã phun Ridomil Gold. An toàn từ: 03/12/2026</span></div>
+        <div class="chips"><span class="chip active">Lịch chăm sóc</span><span class="chip">Nhật ký</span><span class="chip">Báo cáo</span></div>
+        <div class="card">✅ <strong>26/11</strong> – Phun phòng nấm bệnh <span class="badge red">PHI 7d</span></div>
+        <div class="card">🔵 <strong>04/12</strong> – Kiểm tra ra đọt mới</div>
+        <div style="flex:1;"></div>
+        <div class="btn disabled">🔒 Đã khóa Thu hoạch (Còn 5 ngày)</div>
+      </div>
+      <div class="bottom-nav">
+        <span>🏠 Trang chủ</span><span class="nav-active">📅 Mùa vụ</span><span class="fab">+</span><span>🤖 Hỏi AI</span><span>🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 15: Chi tiết Mùa vụ (Đang khóa PHI)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Biến tấu từ Màn 14 khi có nhật ký phun thuốc BVTV.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile crop season screen in PHI lock state (390x844px). Prominent red warning banner at top: '🔒 KHÓA THU HOẠCH (PHI): Còn 5 ngày' with subtitle 'An toàn từ: 03/12/2026'. Task list below, and a disabled gray button at the bottom: '🔒 Đã khóa Thu hoạch (Còn 5 ngày)'. Red #D32F2F, green #2E7D32, Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 16 -->
+  <div class="screen-row">
+    <div class="phone" style="background:rgba(0,0,0,0.45);justify-content:flex-end;">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div style="background:#FFFFFF;border-radius:16px 16px 0 0;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-weight:800;font-size:11.5px;">Hoãn mốc chăm sóc (FR-014)</div>
+        <div style="font-size:9px;color:#4B5563;">Bón thúc đợt 1 (Dự kiến: 02/12/2026)</div>
+        <div class="label">Chọn lý do khách quan</div>
+        <div class="chips"><span class="chip active">Mưa to</span><span class="chip">Đất còn ướt</span><span class="chip">Cây chưa ra đọt</span></div>
+        <div class="label">Số ngày muốn lùi</div>
+        <div class="chips"><span class="chip">+1 ngày</span><span class="chip active">+3 ngày</span><span class="chip">+5 ngày</span></div>
+        <div class="banner-green" style="font-size:8.5px;">Các mốc kế tiếp sẽ tự động dời +3 ngày (sang 05/12).</div>
+        <div class="btn">Xác nhận hoãn lịch</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 16: Hoãn lịch linh hoạt (Bottom Sheet)</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Xác nhận hoãn lịch" &rarr; quay lại Màn 14.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile bottom-sheet modal (390x844px) over dimmed background. Title 'Hoãn mốc chăm sóc', subtitle 'Bón thúc đợt 1 (Dự kiến: 02/12/2026)'. Reason chips: 'Mưa to' (active), 'Đất còn ướt', 'Cây chưa ra đọt'. Delay chips: '+1 ngày', '+3 ngày' (active), '+5 ngày'. Green preview note and full-width green button 'Xác nhận hoãn lịch'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 17 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Nhật ký Vụ Bưởi</span><span></span></div>
+      <div class="phone-body">
+        <div class="chips"><span class="chip">Lịch chăm sóc</span><span class="chip active">Nhật ký</span><span class="chip">Báo cáo</span></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;"><strong>28/11 • 08:45</strong><span class="badge red">PHI 7d</span></div>
+          <div>Phun thuốc Ridomil Gold (2 gói)</div>
+          <div style="color:#6B7280;font-size:8.5px;">Chi phí: 120.000đ • Có ảnh + GPS</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;"><strong>20/11 • 07:10</strong><span class="badge green">Đã lưu</span></div>
+          <div>Bón phân NPK 16-16-8 (15 kg)</div>
+          <div style="color:#6B7280;font-size:8.5px;">Chi phí: 300.000đ • Có ảnh + GPS</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 17: Timeline Nhật ký hoạt động</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Chuyển qua lại giữa Tab "Lịch chăm sóc" (Màn 14) và "Báo cáo" (Màn 22).</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile activity timeline screen (390x844px). Header 'Nhật ký Vụ Bưởi', segmented tabs with 'Nhật ký' active. Timeline cards showing date/time, activity name ('Phun thuốc Ridomil Gold', 'Bón phân NPK 16-16-8'), cost, photo thumbnail indicator, and red 'PHI 7d' badge. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- CỤM 5 -->
+  <div class="section-title">CỤM 5: TRỢ LÝ AI, CẢNH BÁO HTX &amp; BÁO CÁO VIETGAP (MÀN 18 – MÀN 22)</div>
+
+  <!-- Màn 18 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header green"><span>🤖 Trợ lý AI Nông nghiệp</span><span style="font-size:8.5px;">FAQ</span></div>
+      <div class="phone-body">
+        <div class="chat-user">Cây bưởi 3 năm tuổi bị xì mủ thân dùng thuốc gì và cách ly mấy ngày?</div>
+        <div class="chat-ai">
+          <strong>Phác đồ trị xì mủ thân (SOFRI):</strong><br/>
+          1. Cạo sạch vỏ thối, quét <strong>Ridomil Gold 68WG</strong> (50g/1L nước).<br/>
+          2. <strong>Cách ly (PHI):</strong> Tối thiểu <strong>7 ngày</strong>.<br/>
+          <div style="margin-top:4px;color:#6B7280;font-size:8px;">👍 Hữu ích &nbsp;|&nbsp; 👎 Chưa đúng</div>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="input-box" style="display:flex;justify-content:space-between;"><span>Hỏi về sâu bệnh bưởi, sầu riêng...</span><strong style="color:#2E7D32;">Gửi</strong></div>
+      </div>
+      <div class="bottom-nav">
+        <span>🏠 Trang chủ</span><span>📅 Mùa vụ</span><span class="fab">+</span><span class="nav-active">🤖 Hỏi AI</span><span>🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 18: Chat với AI Kỹ sư Nông nghiệp</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Nút "FAQ" góc trên &rarr; Màn 19.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile AI agronomist chatbot screen (390x844px). Green header 'Trợ lý AI Nông nghiệp' with 'FAQ' button. Green user bubble asking about grapefruit gummosis disease. White AI response card with treatment steps, 'PHI: 7 ngày', and thumbs-up/down feedback buttons. Bottom text input bar and 4-tab bottom nav. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 19 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Câu hỏi thường gặp (FAQ)</span><span></span></div>
+      <div class="phone-body">
+        <div class="banner-green">Chọn nhanh câu hỏi mẫu (hỗ trợ cả khi AI hết lượt gọi).</div>
+        <div class="card">🌳 Bưởi Da Xanh bị vàng lá, thối rễ xử lý sao?</div>
+        <div class="card">🍈 Sầu Riêng Ri6 giai đoạn xổ nhụy bón phân gì?</div>
+        <div class="card">🥬 Phòng sâu tơ trên rau cải xanh chuẩn VietGAP</div>
+        <div class="card">⏳ Thời gian cách ly (PHI) là gì và tính thế nào?</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 19: Gợi ý câu hỏi &amp; FAQ Fallback</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Bấm 1 câu hỏi mẫu &rarr; quay lại Màn 18.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile FAQ quick-prompts screen (390x844px). Header 'Câu hỏi thường gặp (FAQ)'. Green info banner at top. Four clickable cards with crop emojis listing common Vietnamese farming questions about Pomelo, Durian, Leafy Greens, and PHI safety period. Clean Material 3 style.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 20 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>Thông báo &amp; Cảnh báo</span><span></span></div>
+      <div class="phone-body">
+        <div class="card" style="border-left:4px solid #D32F2F;">
+          <div style="font-weight:700;color:#D32F2F;">🚨 CẢNH BÁO DỊCH HẠI TỪ HTX</div>
+          <div>Phát hiện ổ Rệp sáp trên Bưởi Da Xanh tại Củ Chi</div>
+          <div style="font-size:8px;color:#6B7280;">10 phút trước • Bấm xem hướng dẫn</div>
+        </div>
+        <div class="card" style="border-left:4px solid #2E7D32;">
+          <div style="font-weight:700;color:#2E7D32;">⏰ Nhắc việc 06:30 sáng</div>
+          <div>Hôm nay có lịch Bón thúc đợt 1 - Vụ Rau Cải Xanh</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;">✅ Vật tư đã được duyệt</div>
+          <div>Cán bộ HTX đã duyệt "Phân bón lá Siêu Đọt"</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <span>🏠 Trang chủ</span><span>📅 Mùa vụ</span><span class="fab">+</span><span>🤖 Hỏi AI</span><span class="nav-active">🔔 Báo</span>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 20: Danh sách Thông báo &amp; Cảnh báo</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Bấm Card Cảnh báo Rệp sáp &rarr; Màn 21.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile notifications list screen (390x844px). Header 'Thông báo &amp; Cảnh báo'. Top urgent card with red left border: '🚨 CẢNH BÁO DỊCH HẠI TỪ HTX' about mealybugs. Second card with green border: '⏰ Nhắc việc 06:30 sáng'. Third card: '✅ Vật tư đã được duyệt'. Include 4-tab bottom nav. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 21 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Chi tiết Cảnh báo</span><span></span></div>
+      <div class="phone-body">
+        <div class="chips"><span class="badge yellow">Nguy cơ: CAO</span><span class="badge green">Bưởi Da Xanh</span></div>
+        <div style="font-weight:800;font-size:11.5px;">Cảnh báo dịch Rệp sáp tấn công chồi non &amp; trái non</div>
+        <div class="card" style="line-height:1.45;">
+          HTX ghi nhận 3 hộ tại khu vực Củ Chi có dấu hiệu rệp sáp. Bà con kiểm tra mặt dưới lá, tỉa cành thông thoáng và phun dầu khoáng <strong>SK Enspray 99EC (PHI: 1 ngày)</strong>.
+        </div>
+        <div style="flex:1;"></div>
+        <div class="btn">Đã nắm thông tin &amp; Kiểm tra vườn</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 21: Chi tiết Cảnh báo dịch hại</h3>
+      <div class="meta-line"><strong>Prototype:</strong> "Đã nắm thông tin..." &rarr; Màn 20 hoặc Màn 5.</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile pest warning detail screen (390x844px). Header 'Chi tiết Cảnh báo'. Top badges: amber 'Nguy cơ: CAO' and green 'Bưởi Da Xanh'. Bold title 'Cảnh báo dịch Rệp sáp tấn công chồi non &amp; trái non', white card with prevention instructions and 'PHI: 1 ngày'. Bottom green button 'Đã nắm thông tin &amp; Kiểm tra vườn'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+  <!-- Màn 22 -->
+  <div class="screen-row">
+    <div class="phone">
+      <div class="statusbar"><span>08:45</span><span>5G 🔋</span></div>
+      <div class="app-header"><span>&larr; Chi phí &amp; Sổ VietGAP</span><span></span></div>
+      <div class="phone-body">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:8.5px;color:#6B7280;">Tổng chi phí vụ mùa</div>
+          <div style="font-size:15px;font-weight:800;color:#2E7D32;">2.450.000 VNĐ</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;"><span>Phân bón (57%)</span><strong>1.400.000đ</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:57%;background:#2E7D32;"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px;"><span>Thuốc BVTV (27%)</span><strong>650.000đ</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:27%;background:#F59E0B;"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px;"><span>Giống &amp; Khác (16%)</span><strong>400.000đ</strong></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:16%;background:#6B7280;"></div></div>
+        </div>
+        <div class="btn">📄 Xuất Sổ VietGAP (PDF kèm ảnh)</div>
+        <div class="btn outline">📊 Xuất Bảng kê Chi phí (Excel)</div>
+        <div class="banner-green" style="font-size:8.2px;">✅ Sẵn sàng tải: NhatKy_VietGAP_VuDongXuan.pdf</div>
+      </div>
+    </div>
+    <div class="screen-info">
+      <h3>Màn 22: Hạch toán Chi phí &amp; Xuất Sổ VietGAP</h3>
+      <div class="meta-line"><strong>Prototype:</strong> Truy cập từ Màn 14 / Màn 15 (Tab "Báo cáo").</div>
+      <div class="prompt-box">
+        <span class="prompt-label">Prompt Figma AI</span>
+        Design a mobile cost analytics and VietGAP report export screen (390x844px). Header 'Chi phí &amp; Sổ VietGAP'. Summary card showing 'Tổng chi phí vụ mùa: 2.450.000 VNĐ'. Horizontal progress bar chart breaking down 'Phân bón 57%', 'Thuốc BVTV 27%', 'Giống &amp; Khác 16%'. Primary green button 'Xuất Sổ VietGAP (PDF kèm ảnh)' and outlined button 'Xuất Bảng kê Chi phí (Excel)'. Vietnamese text.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
