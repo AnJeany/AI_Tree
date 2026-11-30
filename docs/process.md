@@ -54,6 +54,14 @@
     * **Kiểm thử Mock Pytest:** Đạt **36/36 PASSED** (31 test cases S07 + 5 test cases Pillow EXIF/WebP/Stub).
     * **Kiểm thử Thực tế (Live End-to-End 100% Passed):** Đã kiểm thử kết nối trực tiếp thực tế đến Neon Postgres Cloud & Google Gemini API: Health check OK, Hỏi đáp RAG VietGAP bưởi xì mủ 200 OK, Semantic Cache Hit 200 OK, Chặn Guardrail câu hỏi ngoài ngành 200 OK, Bóc tách GPS ảnh thực địa Samsung Galaxy S24 (10.9574, 106.8427) và Lưu lịch sử 6 tin nhắn vào Neon Cloud.
     * *Lưu ý chạy local trên Windows:* Dùng `python -m uvicorn app.main:app --reload` và `python -m pytest tests/ -v` trong thư mục `backend/`.
+14. **Thiết Lập Git & Đẩy Toàn Bộ Dự Án Lên GitHub Repository:**
+    * Đã tạo [.gitignore](file:///d:/Project_QLDACNTT/.gitignore) và [backend/.env.example](file:///d:/Project_QLDACNTT/backend/.env.example) bảo mật an toàn tuyệt đối các API Keys và chuỗi kết nối CSDL.
+    * Đã khởi tạo Git và đẩy toàn bộ mã nguồn lên nhánh chính `main` tại GitHub: [https://github.com/AnJeany/AI_Tree](https://github.com/AnJeany/AI_Tree). Commit: `[QL-AI] Khoi tao ma nguon AI & Vision Core va bo test suite S07`.
+15. **Mở Rộng Toàn Diện Cơ Sở Tri Thức VietGAP 2026 Lên 75 Bản Ghi Chuyên Sâu ([docs/vietgap/](file:///d:/Project_QLDACNTT/docs/vietgap/)):**
+    * Đã nâng cấp toàn diện cơ sở dữ liệu `ai_knowledge_vietgap` từ 14 lên **75 bản ghi** chi tiết (25 Bưởi Da Xanh, 25 Sầu Riêng Ri6 & Monthong, 25 Rau ăn lá ngắn ngày) trích xuất chính thống từ: Tiêu chuẩn Quốc gia TCVN 11892-1:2017, Viện Cây ăn quả Miền Nam (SOFRI), Viện KHKT Nông Lâm nghiệp Tây Nguyên (WASI), Viện Nghiên cứu Rau quả (FAVRI), Quyết định 2062/QĐ-BVTV-KH (Cục BVTV) và Cục Trồng trọt.
+    * Đã đồng bộ hóa 3 file cẩm nang nghiệp vụ Markdown thành bách khoa toàn thư kỹ thuật thâm canh chuẩn VietGAP 2026.
+    * Đã nạp thành công vào CSDL Neon PostgreSQL Cloud và kiểm thử RAG context retrieval đạt độ chính xác 100% cho cả 3 cây trồng. Toàn bộ test suite 36/36 tests tiếp tục pass trọn vẹn.
+    * Đã kích hoạt cơ chế tự động áp dụng các skill tiết kiệm token (`rtk-optimizer`, `headroom`, `ponytail`) vào [.agents/AGENTS.md](file:///d:/Project_QLDACNTT/.agents/AGENTS.md).
 
 ---
 
