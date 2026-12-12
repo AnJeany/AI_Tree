@@ -62,6 +62,9 @@
     * Đã đồng bộ hóa 3 file cẩm nang nghiệp vụ Markdown thành bách khoa toàn thư kỹ thuật thâm canh chuẩn VietGAP 2026.
     * Đã nạp thành công vào CSDL Neon PostgreSQL Cloud và kiểm thử RAG context retrieval đạt độ chính xác 100% cho cả 3 cây trồng. Toàn bộ test suite 36/36 tests tiếp tục pass trọn vẹn.
     * Đã kích hoạt cơ chế tự động áp dụng các skill tiết kiệm token (`rtk-optimizer`, `headroom`, `ponytail`) vào [.agents/AGENTS.md](file:///d:/Project_QLDACNTT/.agents/AGENTS.md).
+16. **Hoàn Thành Kiểm Thử QC & Chốt Sprint 1 (`v0.1`) Trên Repo `Hunter-Dragon/CaPhe` ([docs/qa/sprint1_test_report.md](file:///d:/Project_QLDACNTT/docs/qa/sprint1_test_report.md)):**
+    * Đã kiểm duyệt toàn bộ **13/13 tasks Sprint 1 (`T001` $\rightarrow$ `T013`)** trên nhánh `develop` (Commit `b312b5a` — bao gồm Backend FastAPI, Docker `pgvector`, 13 bảng ORM/Alembic, JWT/RBAC 3 cấp, Supplies API, Web Admin React và Mobile Flutter 5 màn hình).
+    * Chạy kiểm thử thực tế Pytest trên `CaPhe/backend` đạt **14/14 PASSED (100%)** và lưu đầy đủ bằng chứng tại [docs/qa/sprint1_test_report.md](file:///d:/Project_QLDACNTT/docs/qa/sprint1_test_report.md). Sẵn sàng gộp `develop` $\rightarrow$ `main` gắn tag `v0.1`.
 
 ---
 
